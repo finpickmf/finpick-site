@@ -177,7 +177,7 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 
     <!-- Step 6: contact -->
     <section class="step" data-step="6" hidden>
-      <h2>शेवटचं: तुमचं नाव आणि WhatsApp नंबर</h2>
+      <h2>शेवटचं: तुमचा संपर्क</h2>
       <p class="hint">FinPick चे expert तुम्हाला WhatsApp / call वर संपर्क करतील</p>
       <form id="f" novalidate>
         <label class="lb" for="city">शहर</label>
@@ -190,7 +190,9 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
         <input type="text" id="name" autocomplete="name" maxlength="60" required>
         <label class="lb" for="mobile">WhatsApp नंबर</label>
         <input type="tel" id="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंकी नंबर" required>
-        <label class="consent"><input type="checkbox" id="consent" checked><span>FinPick ला मला WhatsApp, call आणि SMS वर संपर्क करायला परवानगी आहे.</span></label>
+        <label class="lb" for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="तुमचा policy check summary इथे पाठवू" required>
+        <label class="consent"><input type="checkbox" id="consent" checked><span>FinPick ला मला WhatsApp, call, SMS आणि email वर संपर्क करायला परवानगी आहे.</span></label>
         <p class="err" id="e6" role="alert"></p>
         <div class="nav"><button type="button" class="back" data-back>←</button><button type="submit" class="btn" id="sub">माझा policy check मिळवा</button></div>
       </form>
@@ -357,16 +359,17 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
 
   $("f").addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = $("name").value.trim(), mob = $("mobile").value;
+    var name = $("name").value.trim(), mob = $("mobile").value, email = $("email").value.trim();
     if (state.city.length < 2) { $("e6").textContent = "शहर निवडा किंवा लिहा."; return; }
     if (name.length < 2) { $("e6").textContent = "कृपया तुमचं नाव लिहा."; return; }
     if (!/^[6-9]\d{9}$/.test(mob)) { $("e6").textContent = "10 अंकी WhatsApp नंबर लिहा (6, 7, 8 किंवा 9 ने सुरू होणारा)."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("e6").textContent = "बरोबर email लिहा (उदा. name@gmail.com)."; return; }
     if (!$("consent").checked) { $("e6").textContent = "संपर्कासाठी परवानगी द्या, नाहीतर आम्ही call करू शकणार नाही."; return; }
     $("e6").textContent = "";
     var btn = $("sub"); btn.disabled = true; btn.textContent = "पाठवत आहोत…";
     var sum = summary();
     var body = new URLSearchParams({
-      category: "Health Insurance", coverage_type: "Health", name: name, mobile: mob, email: "",
+      category: "Health Insurance", coverage_type: "Health", name: name, mobile: mob, email: email,
       city: state.city, members: familyBucket(), existing_cover: state.cur,
       intake_summary: sum, timeline: timeline(), consent: "yes", website: "",
       utm_source: utm("utm_source") || (params.get("fbclid") ? "facebook" : "website"), utm_medium: utm("utm_medium"),
@@ -377,7 +380,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
     });
     var finish = function () {
       try {
-        var am = { ph: "91" + mob, fn: name.split(" ")[0].toLowerCase(), country: "in" };
+        var am = { ph: "91" + mob, em: email.toLowerCase(), fn: name.split(" ")[0].toLowerCase(), country: "in" };
         PIXELS.forEach(function (p) { fbq('init', p, am); });
         fbq('track', 'Lead', { content_name: 'Health Policy Check', content_category: state.cur }, { eventID: EVENT_ID });
       } catch (err) {}

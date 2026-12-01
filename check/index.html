@@ -38,7 +38,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 .hero p { color: var(--navy-muted); margin: 10px 0 0; font-size: 17px; }
 .trust { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 14.5px; color: var(--navy-muted); }
 .trust span::before { content: "✓ "; color: #F2A365; font-weight: 700; }
-main { max-width: 640px; margin: -56px auto 0; padding: 0 16px 40px; }
+main { max-width: 640px; margin: -56px auto 0; padding: 0 16px 90px; scroll-margin-top: 12px; }
+#card { scroll-margin-top: 12px; }
 .card { background: var(--surface); border-radius: 18px; box-shadow: 0 18px 44px rgba(5,10,25,.22); padding: 20px 18px 22px; }
 .prog { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
 .prog .bar { flex: 1; height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -79,6 +80,69 @@ label.lb { display: block; font-weight: 600; font-size: 16px; margin: 12px 0 6px
 .why b { display: block; }
 .why span { color: var(--muted); font-size: 15.5px; }
 footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+/* --- redesign: motion + sections --- */
+.hero .in { position: relative; padding-bottom: 84px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(242,163,101,.16); color: #F7C08F; border: 1px solid rgba(242,163,101,.35); border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: ping 1.8s infinite; }
+.hero h1 em { font-style: normal; color: #F7A35C; }
+.checklist { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { display: flex; gap: 10px; align-items: center; font-size: 16px; color: var(--navy-ink); opacity: 0; transform: translateY(8px); animation: rise .5s ease forwards; }
+.checklist li:nth-child(1) { animation-delay: .25s } .checklist li:nth-child(2) { animation-delay: .5s } .checklist li:nth-child(3) { animation-delay: .75s }
+.checklist b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #F7931E; color: #14213D; font-size: 15px; }
+.shield { display: none; width: 100%; max-width: 230px; justify-self: center; }
+.shield .ring { transform-origin: 110px 110px; animation: spin 14s linear infinite; }
+.shield .beat { transform-origin: 110px 112px; animation: beat 2.4s ease-in-out infinite; }
+.hero .startbtn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: var(--orange); color: #1A1206; font-weight: 700; font-size: 18px; text-decoration: none; padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 22px rgba(232,116,42,.35); animation: nudge 2.6s ease-in-out infinite; }
+@media (min-width: 620px) { .hero-grid { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); } .shield { display: block; } }
+.step:not([hidden]) { animation: slidein .35s ease; }
+.opt { transition: transform .12s ease, border-color .15s, background .15s; }
+.opt:active { transform: scale(.97); }
+.opt.on { animation: pop .25s ease; }
+.cheer { font-size: 14px; font-weight: 600; color: var(--ok); min-height: 1.3em; margin: -6px 0 8px; transition: opacity .3s; }
+.prog .bar i { background: linear-gradient(90deg, #E8742A, #F5A25F, #E8742A); background-size: 200% 100%; animation: shimmer 2.2s linear infinite; }
+.btn { transition: transform .12s ease, box-shadow .2s; box-shadow: 0 6px 16px rgba(232,116,42,.28); }
+.btn:active { transform: scale(.98); }
+.done .tick { display: inline-block; animation: pop .5s ease; }
+.confetti { position: relative; height: 0; }
+.confetti span { position: absolute; top: -10px; width: 8px; height: 12px; border-radius: 2px; opacity: 0; animation: fall 1.4s ease-out forwards; }
+.sec { margin-top: 26px; }
+.sec h3 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 12px; line-height: 1.3; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.how > div { background: var(--surface); border-radius: 14px; padding: 14px 12px; text-align: center; border: 1px solid var(--line); }
+.how .n { width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #F7A35C; font-weight: 700; }
+.how b { display: block; font-size: 16px; line-height: 1.3; }
+.how span { color: var(--muted); font-size: 14px; }
+.claim { display: grid; gap: 10px; }
+.claim > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; align-items: start; }
+.claim .ic2 { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(232,116,42,.12); }
+.claim b { display: block; }
+.claim > div > div > span { color: var(--muted); font-size: 15px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.faq summary::after { content: "+"; color: var(--orange-text); font-weight: 700; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; }
+.endcta { margin-top: 22px; background: var(--navy); color: var(--navy-ink); border-radius: 18px; padding: 20px 18px; text-align: center; }
+.endcta p { margin: 0 0 12px; color: var(--navy-muted); }
+.endcta a { display: inline-block; background: var(--orange); color: #1A1206; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 12px; }
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(20,33,61,.96); display: flex; gap: 10px; align-items: center; justify-content: center; transform: translateY(110%); transition: transform .3s ease; z-index: 20; }
+.sticky.show { transform: none; }
+.sticky span { color: var(--navy-ink); font-size: 15px; }
+.sticky a { background: var(--orange); color: #1A1206; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 10px; white-space: nowrap; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 80%,100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+@keyframes nudge { 0%,85%,100% { transform: none; } 90% { transform: translateY(-3px); } 95% { transform: translateY(1px); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(120px) rotate(320deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .checklist li, .reveal { opacity: 1; transform: none; } }
+@media (max-width: 420px) { .how { grid-template-columns: minmax(0,1fr); } .how > div { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; text-align: left; align-items: center; } .how .n { margin: 0; } }
 @media (max-width: 360px) { .grid { grid-template-columns: minmax(0,1fr); } .agerow { grid-template-columns: minmax(0,1fr) 120px; } }
 </style>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1565562343935028&ev=PageView&noscript=1"></noscript>
@@ -86,14 +150,36 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 <body>
 <div class="brand"><div class="in"><a class="logo" href="https://insure.finpick.in/" aria-label="FinPick"><span class="fin">Fin</span><span class="pick">Pick</span></a><small>Health Policy Check</small></div></div>
 <div class="hero"><div class="in">
-  <h1>तुमच्या family साठी योग्य health cover किती?</h1>
-  <p>तुमच्या आणि तुमच्या family साठी. 5 सोपे प्रश्न, 1 मिनिट. मग निखिल गौड यांच्या मार्गदर्शनाखाली FinPick चे expert तुमच्याशी बोलून सांगतील, तुमच्यासाठी काय योग्य आहे.</p>
+  <div class="hero-grid">
+    <div>
+      <div class="pill"><i></i>मोफत · 1 मिनिट · मराठीत</div>
+      <h1>तुमच्या family साठी <em>योग्य health cover</em> किती?</h1>
+      <p>5 सोपे प्रश्न. मग निखिल गौड यांच्या मार्गदर्शनाखाली FinPick चे expert तुमच्याशी बोलून सांगतील, तुमच्यासाठी काय योग्य आहे.</p>
+      <ul class="checklist">
+        <li><b>✓</b>तुमच्या family ला किती cover पुरेसा</li>
+        <li><b>✓</b>Room rent limit, co-pay, waiting period</li>
+        <li><b>✓</b>नवीन policy, top-up की port</li>
+      </ul>
+      <a class="startbtn" href="#card" id="startBtn">Check सुरू करा ↓</a>
+    </div>
+    <svg class="shield" viewBox="0 0 220 220" role="img" aria-label="Family health cover shield">
+      <circle class="ring" cx="110" cy="110" r="98" fill="none" stroke="#F7931E" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>
+      <g class="beat">
+        <path d="M110 30 L172 54 V108 C172 148 145 176 110 190 C75 176 48 148 48 108 V54 Z" fill="#1F5FA8" opacity=".95"/>
+        <path d="M110 44 L160 63 V108 C160 140 139 163 110 175 C81 163 60 140 60 108 V63 Z" fill="#F4EFE6"/>
+        <circle cx="92" cy="98" r="11" fill="#E8742A"/><path d="M74 140 C74 120 82 112 92 112 C102 112 110 120 110 140 Z" fill="#E8742A"/>
+        <circle cx="128" cy="98" r="11" fill="#14213D"/><path d="M110 140 C110 120 118 112 128 112 C138 112 146 120 146 140 Z" fill="#14213D"/>
+        <circle cx="110" cy="124" r="8" fill="#F7931E"/><path d="M98 152 C98 138 103 132 110 132 C117 132 122 138 122 152 Z" fill="#F7931E"/>
+      </g>
+    </svg>
+  </div>
   <div class="trust"><span>2011 पासून अनुभव</span><span>1,000+ families</span><span>मोफत call · कोणतंही बंधन नाही</span></div>
 </div></div>
 
 <main>
   <div class="card" id="card">
     <div class="prog" id="prog"><span id="progTxt">प्रश्न 1 / 6</span><div class="bar"><i id="progBar"></i></div></div>
+    <p class="cheer" id="cheer" aria-live="polite"></p>
 
     <!-- Step 1: members -->
     <section class="step" data-step="1">
@@ -200,7 +286,7 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 
     <!-- Done -->
     <section class="done" id="done" hidden>
-      <div class="tick">✅</div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div><div class="tick">✅</div>
       <h2>धन्यवाद, <span id="dn"></span>!</h2>
       <p>तुमची माहिती मिळाली. पुढचं पाऊल: 15 मिनिटांचा मोफत call book करा, तुमच्या सोयीच्या वेळेला.</p>
       <a class="cta book" id="bookLink" href="#" target="_blank" rel="noopener">📞 15 मिनिटांचा मोफत call book करा</a>
@@ -210,12 +296,48 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
     </section>
   </div>
 
-  <div class="why">
-    <div><b>फक्त premium नाही, पूर्ण cover बघतो</b><span>Room rent limit, co-pay, waiting period, sub-limits: claim च्या वेळी हेच महत्त्वाचं ठरतं.</span></div>
-    <div><b>लवकर घ्या, सोपं आणि स्वस्त</b><span>कमी वयात policy घेतली तर premium कमी, medical tests कमी आणि waiting period लवकर संपतो.</span></div>
-    <div><b>Claim च्या वेळी साथ</b><span>Policy घेतल्यानंतरही, hospital मध्ये गरज लागेल तेव्हा आम्ही सोबत असतो.</span></div>
+  <section class="sec reveal">
+    <h3>हे कसं चालतं?</h3>
+    <div class="how">
+      <div><div class="n">1</div><div><b>5 प्रश्न</b><span>1 मिनिटात, फक्त tap करा</span></div></div>
+      <div><div class="n">2</div><div><b>Expert तपासतात</b><span>तुमची उत्तरं आणि सध्याची policy</span></div></div>
+      <div><div class="n">3</div><div><b>15 मिनिटांचा call</b><span>तुमच्या सोयीच्या वेळी, मोफत</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h3>Claim च्या वेळी हे 3 मुद्दे सगळं ठरवतात</h3>
+    <div class="claim">
+      <div><span class="ic2">🛏️</span><div><b>Room rent limit</b><span>Room चं भाडं limit पेक्षा जास्त असेल, तर बाकी bill पण कमी मिळू शकतं.</span></div></div>
+      <div><span class="ic2">⏳</span><div><b>Waiting period</b><span>काही आजार आणि maternity साठी ठराविक वर्षं थांबावं लागतं. Policy लवकर घेतली तर हा काळ लवकर संपतो.</span></div></div>
+      <div><span class="ic2">%</span><div><b>Co-pay</b><span>Claim चा काही टक्के भाग तुम्हाला स्वतः भरावा लागतो का, ते आधीच तपासा.</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h3>FinPick का?</h3>
+    <div class="why">
+      <div><b>फक्त premium नाही, पूर्ण cover बघतो</b><span>Room rent limit, co-pay, waiting period, sub-limits: claim च्या वेळी हेच महत्त्वाचं ठरतं.</span></div>
+      <div><b>लवकर घ्या, सोपं आणि स्वस्त</b><span>कमी वयात policy घेतली तर premium कमी, medical tests कमी आणि waiting period लवकर संपतो.</span></div>
+      <div><b>Claim च्या वेळी साथ</b><span>Policy घेतल्यानंतरही, hospital मध्ये गरज लागेल तेव्हा आम्ही सोबत असतो.</span></div>
+    </div>
+  </section>
+
+  <section class="sec faq reveal">
+    <h3>नेहमीचे प्रश्न</h3>
+    <details><summary>हा check खरंच मोफत आहे का?</summary><p>हो. Form आणि 15 मिनिटांचा call दोन्ही मोफत. Policy घेण्याचं कोणतंही बंधन नाही.</p></details>
+    <details><summary>Call कोण करेल?</summary><p>निखिल गौड यांच्या मार्गदर्शनाखाली काम करणारे FinPick चे expert. तुम्ही booking link वरून तुमची सोयीची वेळ निवडू शकता.</p></details>
+    <details><summary>माझ्याकडे आधीच policy आहे, तरी उपयोग आहे का?</summary><p>हो. सध्याच्या policy मधल्या अटी तपासून सांगतो की cover पुरेसा आहे का, top-up लागेल का, की port करणं योग्य.</p></details>
+    <details><summary>माझी माहिती सुरक्षित आहे का?</summary><p>तुमची माहिती फक्त तुमच्या policy check आणि पुढच्या policy प्रक्रियेसाठी वापरली जाते.</p></details>
+  </section>
+
+  <div class="endcta reveal">
+    <p>1 मिनिट आज, आणि claim च्या दिवशी निश्चिंत.</p>
+    <a href="#card" class="tocard">माझा मोफत Health Policy Check सुरू करा</a>
   </div>
 </main>
+
+<div class="sticky" id="sticky"><span>मोफत Health Policy Check</span><a href="#card" class="tocard">सुरू करा →</a></div>
 
 <footer>
   <p>FinPick · AMFI-registered Mutual Fund Distributor, ARN 121216. Insurance through SIBL, IRDAI Licence No. DB 947/2022/830. Insurance is the subject matter of solicitation.</p>
@@ -248,6 +370,8 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
     document.querySelectorAll(".step").forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
     $("progTxt").textContent = "प्रश्न " + n + " / " + TOTAL;
     $("progBar").style.width = Math.round(n / TOTAL * 100) + "%";
+    var CHEER = ["", "", "छान! अजून 4 प्रश्न 👍", "सोपं आहे ना? अजून 3", "अर्धं झालं, मस्त!", "जवळजवळ झालं, शेवटचा प्रश्न", "शेवटचं पाऊल 🎯"];
+    $("cheer").textContent = CHEER[n] || "";
     try { fbq('trackCustom', 'HPC_Step', { step: n }); } catch (e) {}
     var first = document.querySelector('.step[data-step="' + n + '"] .opt, .step[data-step="' + n + '"] select, .step[data-step="' + n + '"] input');
     if (n > 1) { try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
@@ -391,7 +515,8 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
       $("waLink").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("नमस्कार, मी " + name + ". Health Policy Check form भरला आहे. मला policy बद्दल बोलायचं आहे.");
       $("sum").textContent = "तुमची माहिती: " + memberList().map(function (p) { return p.label + " (" + (state.ages[p.key] === "0" ? "<1" : state.ages[p.key]) + ")"; }).join(", ") + " · " + state.city;
       document.querySelectorAll(".step").forEach(function (s) { s.hidden = true; });
-      $("prog").hidden = true; $("done").hidden = false;
+      $("prog").hidden = true; $("cheer").hidden = true; $("done").hidden = false;
+      try { var cf = $("confetti"), cols = ["#E8742A", "#F7931E", "#1F5FA8", "#1E7A46", "#F5A25F"]; for (var k = 0; k < 18; k++) { var sp = document.createElement("span"); sp.style.left = (5 + Math.random() * 90) + "%"; sp.style.background = cols[k % cols.length]; sp.style.animationDelay = (Math.random() * .4) + "s"; cf.appendChild(sp); } } catch (e) {}
       try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
     };
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -401,6 +526,19 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
   });
 
   show(1);
+
+  /* smooth scroll to the form card from hero / sticky / end CTA */
+  document.querySelectorAll('a[href="#card"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { location.hash = "card"; } try { fbq('trackCustom', 'HPC_StartClick', { from: a.id || a.className }); } catch (err) {} });
+  });
+  /* sticky bar: show when the form card is off screen and the lead is not yet submitted */
+  try {
+    var cardSeen = true;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { cardSeen = en.isIntersecting; $("sticky").classList.toggle("show", !cardSeen && en.boundingClientRect.top < 0 && $("done").hidden); }); }, { threshold: 0.15 });
+    io.observe($("card"));
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { ro.observe(el); });
+  } catch (e) { document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); }); }
 })();
 </script>
 </body>

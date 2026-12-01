@@ -87,7 +87,7 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 <div class="brand"><div class="in"><a class="logo" href="https://insure.finpick.in/" aria-label="FinPick"><span class="fin">Fin</span><span class="pick">Pick</span></a><small>Health Policy Check</small></div></div>
 <div class="hero"><div class="in">
   <h1>तुमच्या family साठी योग्य health cover किती?</h1>
-  <p>5 सोपे प्रश्न, 1 मिनिट. मग निखिल गौड स्वतः तुमच्याशी बोलून सांगतील, तुमच्यासाठी काय योग्य आहे.</p>
+  <p>तुमच्या आणि तुमच्या family साठी. 5 सोपे प्रश्न, 1 मिनिट. मग निखिल गौड स्वतः तुमच्याशी बोलून सांगतील, तुमच्यासाठी काय योग्य आहे.</p>
   <div class="trust"><span>2011 पासून अनुभव</span><span>1,000+ families</span><span>मोफत call · कोणतंही बंधन नाही</span></div>
 </div></div>
 
@@ -104,8 +104,6 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
         <button type="button" class="opt" data-m="Spouse"><span class="ic">💑</span>पती / पत्नी</button>
         <div class="opt" role="button" tabindex="0" data-m="Son" data-multi="1"><span class="ic">👦</span>मुलगा<span class="cnt" hidden><button type="button" data-d="-1" aria-label="कमी">−</button><b>1</b><button type="button" data-d="1" aria-label="जास्त">+</button></span></div>
         <div class="opt" role="button" tabindex="0" data-m="Daughter" data-multi="1"><span class="ic">👧</span>मुलगी<span class="cnt" hidden><button type="button" data-d="-1" aria-label="कमी">−</button><b>1</b><button type="button" data-d="1" aria-label="जास्त">+</button></span></div>
-        <button type="button" class="opt" data-m="Father"><span class="ic">👴</span>वडील</button>
-        <button type="button" class="opt" data-m="Mother"><span class="ic">👵</span>आई</button>
       </div>
       <p class="err" id="e1" role="alert"></p>
       <div class="nav"><button type="button" class="btn" data-next>पुढे →</button></div>
@@ -198,7 +196,7 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 
   <div class="why">
     <div><b>फक्त premium नाही, पूर्ण cover बघतो</b><span>Room rent limit, co-pay, waiting period, sub-limits: claim च्या वेळी हेच महत्त्वाचं ठरतं.</span></div>
-    <div><b>आई-बाबांसाठी पण पर्याय</b><span>60+ वयातही policy मिळू शकते. कोणत्या अटी आहेत ते आधी समजावून सांगतो.</span></div>
+    <div><b>लवकर घ्या, सोपं आणि स्वस्त</b><span>कमी वयात policy घेतली तर premium कमी, medical tests कमी आणि waiting period लवकर संपतो.</span></div>
     <div><b>Claim च्या वेळी साथ</b><span>Policy घेतल्यानंतरही, hospital मध्ये गरज लागेल तेव्हा आम्ही सोबत असतो.</span></div>
   </div>
 </main>
@@ -225,7 +223,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
   var utm = function (k) { return params.get(k) || ""; };
   var cookie = function (n) { try { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; } };
   var EVENT_ID = "hpc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
-  var LABEL = { Self: "मी", Spouse: "पती / पत्नी", Son: "मुलगा", Daughter: "मुलगी", Father: "वडील", Mother: "आई" };
+  var LABEL = { Self: "मी", Spouse: "पती / पत्नी", Son: "मुलगा", Daughter: "मुलगी" };
   var state = { members: {}, ages: {}, city: "", ill: [], cur: "" };
   var step = 1, TOTAL = 6;
 
@@ -259,7 +257,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
 
   function memberList() {
     var out = [];
-    ["Self", "Spouse", "Father", "Mother", "Son", "Daughter"].forEach(function (m) {
+    ["Self", "Spouse", "Son", "Daughter"].forEach(function (m) {
       var n = state.members[m] || 0;
       for (var i = 1; i <= n; i++) out.push({ key: m + (n > 1 ? i : ""), label: LABEL[m] + (n > 1 ? " " + i : ""), kid: m === "Son" || m === "Daughter" });
     });
@@ -272,8 +270,9 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
       var lab = document.createElement("label"); lab.textContent = p.label; lab.htmlFor = "age_" + p.key;
       var sel = document.createElement("select"); sel.id = "age_" + p.key; sel.setAttribute("data-k", p.key);
       var o = document.createElement("option"); o.value = ""; o.textContent = "वय"; sel.appendChild(o);
-      var lo = p.kid ? 0 : 18, hi = p.kid ? 25 : 90;
+      var lo = p.kid ? 0 : 18, hi = p.kid ? 25 : 54;
       for (var a = lo; a <= hi; a++) { var op = document.createElement("option"); op.value = a; op.textContent = a === 0 ? "1 वर्षापेक्षा कमी" : a + " वर्षं"; sel.appendChild(op); }
+      if (!p.kid) { var o55 = document.createElement("option"); o55.value = "55+"; o55.textContent = "55 किंवा जास्त"; sel.appendChild(o55); }
       if (state.ages[p.key] !== undefined) sel.value = state.ages[p.key];
       sel.addEventListener("change", function () { state.ages[p.key] = sel.value; $("e2").textContent = ""; });
       row.appendChild(lab); row.appendChild(sel); box.appendChild(row);

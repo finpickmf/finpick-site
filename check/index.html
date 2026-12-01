@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinPick Health Policy Check</title>
+<meta name="description" content="तुमच्या family साठी योग्य health insurance cover किती? 1 मिनिटात माहिती द्या, FinPick चे निखिल गौड तुम्हाला मोफत policy check call देतील.">
+<link rel="icon" href="https://finpick.in/assets/favicona.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Marathi&display=swap" media="print" onload="this.media='all'">
+<style>
+:root {
+  --bg: #FBF8F3; --surface: #FFFFFF; --ink: #1E2A3A; --muted: #566273; --line: #E4DDD2;
+  --navy: #14213D; --navy-ink: #F4EFE6; --navy-muted: #C9D6E8;
+  --orange: #E8742A; --orange-text: #A84A12; --blue: #1F5FA8; --error: #B42318; --ok: #1E7A46;
+  --display: 'Tiro Devanagari Marathi', Georgia, serif;
+  --body: 'Mukta', 'Noto Sans Devanagari', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1729; --surface: #18233D; --ink: #EDE8DF; --muted: #A9B4C4; --line: #2A3858;
+    --navy: #0A1122; --orange: #F08A45; --orange-text: #F2A365; --blue: #7FB0EA; --error: #FF8A80; --ok: #6FD39B;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; }
+.brand { background: var(--navy); border-top: 4px solid var(--orange); }
+.brand .in { max-width: 640px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 700; font-size: 24px; text-decoration: none; }
+.logo .fin { color: #F7931E; } .logo .pick { color: #6FA8F0; }
+.brand small { color: var(--navy-muted); font-size: 14px; }
+.hero { background: var(--navy); color: var(--navy-ink); }
+.hero .in { max-width: 640px; margin: 0 auto; padding: 18px 16px 72px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 6.4vw, 38px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.hero p { color: var(--navy-muted); margin: 10px 0 0; font-size: 17px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 14.5px; color: var(--navy-muted); }
+.trust span::before { content: "✓ "; color: #F2A365; font-weight: 700; }
+main { max-width: 640px; margin: -56px auto 0; padding: 0 16px 40px; }
+.card { background: var(--surface); border-radius: 18px; box-shadow: 0 18px 44px rgba(5,10,25,.22); padding: 20px 18px 22px; }
+.prog { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+.prog .bar { flex: 1; height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.prog .bar i { display: block; height: 100%; width: 16%; border-radius: 99px; background: linear-gradient(90deg, #E8742A, #F5A25F); transition: width .35s ease; }
+h2 { font-size: 22px; line-height: 1.3; margin: 0 0 4px; }
+.hint { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.opt { font: inherit; font-size: 17px; text-align: left; display: flex; align-items: center; gap: 10px; padding: 13px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 56px; }
+.opt .ic { font-size: 22px; flex: none; }
+.opt.on { border-color: var(--orange); background: rgba(232,116,42,.12); }
+.opt:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.stack { display: grid; gap: 10px; }
+.opt[data-multi] { grid-column: 1 / -1; }
+.cnt { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.cnt button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.cnt b { min-width: 18px; text-align: center; }
+.agerow { display: grid; grid-template-columns: minmax(0,1fr) 140px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.agerow:last-child { border-bottom: 0; }
+select, input[type=text], input[type=tel] { font: inherit; font-size: 17px; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+label.lb { display: block; font-weight: 600; font-size: 16px; margin: 12px 0 6px; }
+.err { color: var(--error); font-size: 14.5px; min-height: 1.2em; margin-top: 8px; }
+.nav { display: flex; gap: 10px; margin-top: 16px; }
+.btn { font: inherit; font-weight: 700; font-size: 18px; border: 0; border-radius: 12px; padding: 14px 18px; cursor: pointer; background: var(--orange); color: #1A1206; flex: 1; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.back { font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: transparent; color: var(--muted); cursor: pointer; }
+.consent { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; font-size: 14px; color: var(--muted); margin-top: 12px; }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--orange); }
+.done { text-align: center; }
+.done .tick { font-size: 46px; }
+.done h2 { color: var(--ok); margin-top: 6px; }
+.done p { color: var(--muted); margin: 8px 0 0; }
+.cta { display: block; text-decoration: none; text-align: center; font-weight: 700; font-size: 18px; border-radius: 12px; padding: 15px 16px; margin-top: 16px; }
+.cta.book { background: var(--orange); color: #1A1206; }
+.cta.wa { background: #1E7A46; color: #fff; }
+.sum { text-align: left; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--muted); margin-top: 14px; }
+.why { margin-top: 22px; display: grid; gap: 12px; }
+.why div { background: var(--surface); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--orange); }
+.why b { display: block; }
+.why span { color: var(--muted); font-size: 15.5px; }
+footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+@media (max-width: 360px) { .grid { grid-template-columns: minmax(0,1fr); } .agerow { grid-template-columns: minmax(0,1fr) 120px; } }
+</style>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1565562343935028&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="brand"><div class="in"><a class="logo" href="https://insure.finpick.in/" aria-label="FinPick"><span class="fin">Fin</span><span class="pick">Pick</span></a><small>Health Policy Check</small></div></div>
+<div class="hero"><div class="in">
+  <h1>तुमच्या family साठी योग्य health cover किती?</h1>
+  <p>5 सोपे प्रश्न, 1 मिनिट. मग निखिल गौड स्वतः तुमच्याशी बोलून सांगतील, तुमच्यासाठी काय योग्य आहे.</p>
+  <div class="trust"><span>2011 पासून अनुभव</span><span>1,000+ families</span><span>मोफत call · कोणतंही बंधन नाही</span></div>
+</div></div>
+
+<main>
+  <div class="card" id="card">
+    <div class="prog" id="prog"><span id="progTxt">प्रश्न 1 / 6</span><div class="bar"><i id="progBar"></i></div></div>
+
+    <!-- Step 1: members -->
+    <section class="step" data-step="1">
+      <h2>कोणाचा cover हवा आहे?</h2>
+      <p class="hint">एक किंवा जास्त निवडा</p>
+      <div class="grid" id="members">
+        <button type="button" class="opt" data-m="Self"><span class="ic">🙋</span>मी</button>
+        <button type="button" class="opt" data-m="Spouse"><span class="ic">💑</span>पती / पत्नी</button>
+        <div class="opt" role="button" tabindex="0" data-m="Son" data-multi="1"><span class="ic">👦</span>मुलगा<span class="cnt" hidden><button type="button" data-d="-1" aria-label="कमी">−</button><b>1</b><button type="button" data-d="1" aria-label="जास्त">+</button></span></div>
+        <div class="opt" role="button" tabindex="0" data-m="Daughter" data-multi="1"><span class="ic">👧</span>मुलगी<span class="cnt" hidden><button type="button" data-d="-1" aria-label="कमी">−</button><b>1</b><button type="button" data-d="1" aria-label="जास्त">+</button></span></div>
+        <button type="button" class="opt" data-m="Father"><span class="ic">👴</span>वडील</button>
+        <button type="button" class="opt" data-m="Mother"><span class="ic">👵</span>आई</button>
+      </div>
+      <p class="err" id="e1" role="alert"></p>
+      <div class="nav"><button type="button" class="btn" data-next>पुढे →</button></div>
+    </section>
+
+    <!-- Step 2: ages -->
+    <section class="step" data-step="2" hidden>
+      <h2>प्रत्येकाचं वय निवडा</h2>
+      <p class="hint">Premium आणि योग्य plan वयावर ठरतो</p>
+      <div id="ages"></div>
+      <p class="err" id="e2" role="alert"></p>
+      <div class="nav"><button type="button" class="back" data-back>←</button><button type="button" class="btn" data-next>पुढे →</button></div>
+    </section>
+
+    <!-- Step 3: city -->
+    <section class="step" data-step="3" hidden>
+      <h2>तुम्ही कोणत्या शहरात राहता?</h2>
+      <p class="hint">Hospital चा खर्च शहरानुसार बदलतो</p>
+      <div class="grid" id="cities">
+        <button type="button" class="opt" data-c="Pune">Pune</button>
+        <button type="button" class="opt" data-c="Mumbai">Mumbai</button>
+        <button type="button" class="opt" data-c="Thane / Navi Mumbai">Thane / Navi Mumbai</button>
+        <button type="button" class="opt" data-c="Nashik">Nashik</button>
+        <button type="button" class="opt" data-c="Nagpur">Nagpur</button>
+        <button type="button" class="opt" data-c="Chh. Sambhajinagar">Chh. Sambhajinagar</button>
+        <button type="button" class="opt" data-c="Kolhapur">Kolhapur</button>
+        <button type="button" class="opt" data-c="other">दुसरं शहर</button>
+      </div>
+      <input type="text" id="cityOther" placeholder="शहराचं नाव लिहा" maxlength="40" hidden style="margin-top:10px">
+      <p class="err" id="e3" role="alert"></p>
+      <div class="nav"><button type="button" class="back" data-back>←</button><button type="button" class="btn" data-next>पुढे →</button></div>
+    </section>
+
+    <!-- Step 4: illness -->
+    <section class="step" data-step="4" hidden>
+      <h2>कोणाला आधीपासून काही आजार आहे का?</h2>
+      <p class="hint">योग्य policy आणि waiting period समजण्यासाठी. माहिती गोपनीय राहील.</p>
+      <div class="grid" id="ill">
+        <button type="button" class="opt" data-i="None"><span class="ic">✅</span>कोणालाच नाही</button>
+        <button type="button" class="opt" data-i="Diabetes"><span class="ic">🩸</span>Diabetes / शुगर</button>
+        <button type="button" class="opt" data-i="BP"><span class="ic">💓</span>BP</button>
+        <button type="button" class="opt" data-i="Thyroid"><span class="ic">🦋</span>Thyroid</button>
+        <button type="button" class="opt" data-i="Heart"><span class="ic">❤️</span>हृदयाचा आजार</button>
+        <button type="button" class="opt" data-i="Other"><span class="ic">➕</span>दुसरा आजार</button>
+      </div>
+      <p class="err" id="e4" role="alert"></p>
+      <div class="nav"><button type="button" class="back" data-back>←</button><button type="button" class="btn" data-next>पुढे →</button></div>
+    </section>
+
+    <!-- Step 5: current cover -->
+    <section class="step" data-step="5" hidden>
+      <h2>सध्या health insurance आहे का?</h2>
+      <p class="hint">नवीन policy, port किंवा top-up, यावरून ठरतं</p>
+      <div class="stack" id="cur">
+        <button type="button" class="opt" data-cv="None"><span class="ic">🚫</span>नाही, काहीच नाही</button>
+        <button type="button" class="opt" data-cv="Office"><span class="ic">🏢</span>फक्त office (company) चा cover</button>
+        <button type="button" class="opt" data-cv="Own <5L"><span class="ic">📄</span>स्वतःची policy, ₹5 लाखांपेक्षा कमी</button>
+        <button type="button" class="opt" data-cv="Own 5L+"><span class="ic">📄</span>स्वतःची policy, ₹5 लाख किंवा जास्त</button>
+      </div>
+      <p class="err" id="e5" role="alert"></p>
+      <div class="nav"><button type="button" class="back" data-back>←</button><button type="button" class="btn" data-next>पुढे →</button></div>
+    </section>
+
+    <!-- Step 6: contact -->
+    <section class="step" data-step="6" hidden>
+      <h2>शेवटचं: तुमचं नाव आणि WhatsApp नंबर</h2>
+      <p class="hint">निखिल गौड तुम्हाला WhatsApp / call वर संपर्क करतील</p>
+      <form id="f" novalidate>
+        <label class="lb" for="name">पूर्ण नाव</label>
+        <input type="text" id="name" autocomplete="name" maxlength="60" required>
+        <label class="lb" for="mobile">WhatsApp नंबर</label>
+        <input type="tel" id="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंकी नंबर" required>
+        <label class="consent"><input type="checkbox" id="consent" checked><span>FinPick ला मला WhatsApp, call आणि SMS वर संपर्क करायला परवानगी आहे.</span></label>
+        <p class="err" id="e6" role="alert"></p>
+        <div class="nav"><button type="button" class="back" data-back>←</button><button type="submit" class="btn" id="sub">माझा policy check मिळवा</button></div>
+      </form>
+    </section>
+
+    <!-- Done -->
+    <section class="done" id="done" hidden>
+      <div class="tick">✅</div>
+      <h2>धन्यवाद, <span id="dn"></span>!</h2>
+      <p>तुमची माहिती मिळाली. पुढचं पाऊल: 15 मिनिटांचा मोफत call book करा, तुमच्या सोयीच्या वेळेला.</p>
+      <a class="cta book" id="bookLink" href="#" target="_blank" rel="noopener">📞 15 मिनिटांचा मोफत call book करा</a>
+      <a class="cta wa" id="waLink" href="#" target="_blank" rel="noopener">💬 आत्ताच WhatsApp वर बोला</a>
+      <div class="sum" id="sum"></div>
+      <p style="font-size:14px;margin-top:12px">Call सोमवार ते शनिवार, सकाळी 11 ते 1 आणि संध्याकाळी 5 ते 7. Call आधी तुमची सध्याची policy (असल्यास) हाताशी ठेवा.</p>
+    </section>
+  </div>
+
+  <div class="why">
+    <div><b>फक्त premium नाही, पूर्ण cover बघतो</b><span>Room rent limit, co-pay, waiting period, sub-limits: claim च्या वेळी हेच महत्त्वाचं ठरतं.</span></div>
+    <div><b>आई-बाबांसाठी पण पर्याय</b><span>60+ वयातही policy मिळू शकते. कोणत्या अटी आहेत ते आधी समजावून सांगतो.</span></div>
+    <div><b>Claim च्या वेळी साथ</b><span>Policy घेतल्यानंतरही, hospital मध्ये गरज लागेल तेव्हा आम्ही सोबत असतो.</span></div>
+  </div>
+</main>
+
+<footer>
+  <p>FinPick · AMFI-registered Mutual Fund Distributor, ARN 121216. Insurance through SIBL, IRDAI Licence No. DB 947/2022/830. Insurance is the subject matter of solicitation.</p>
+  <p>Call: +91 78878 85889 · WhatsApp: +91 82650 83354 · <a href="https://finpick.in" style="color:inherit">finpick.in</a></p>
+</footer>
+
+<script>
+var ZOHO_ENDPOINT = "https://project-rainfall-60087439549.development.catalystserverless.in/server/lp_lead/";
+var BOOK_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0C1cuQE7k3reuDeTWyi-_CRAoCKqbr6SneayqHZdwtCAveZmazuCls_ZFeG6P6pQ_CWlBz8OHc";
+var WA_NUMBER = "918265083354";
+var PIXELS = ["1565562343935028", "1563224404938518"];
+(function () {
+  try {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    PIXELS.forEach(function (p) { fbq('init', p); });
+    fbq('track', 'PageView');
+  } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var utm = function (k) { return params.get(k) || ""; };
+  var cookie = function (n) { try { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; } };
+  var EVENT_ID = "hpc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  var LABEL = { Self: "मी", Spouse: "पती / पत्नी", Son: "मुलगा", Daughter: "मुलगी", Father: "वडील", Mother: "आई" };
+  var state = { members: {}, ages: {}, city: "", ill: [], cur: "" };
+  var step = 1, TOTAL = 6;
+
+  function show(n) {
+    step = n;
+    document.querySelectorAll(".step").forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
+    $("progTxt").textContent = "प्रश्न " + n + " / " + TOTAL;
+    $("progBar").style.width = Math.round(n / TOTAL * 100) + "%";
+    try { fbq('trackCustom', 'HPC_Step', { step: n }); } catch (e) {}
+    var first = document.querySelector('.step[data-step="' + n + '"] .opt, .step[data-step="' + n + '"] select, .step[data-step="' + n + '"] input');
+    if (n > 1) { try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+  }
+
+  /* Step 1: members (+ count for son/daughter) */
+  $("members").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    var m = b.getAttribute("data-m"), cnt = b.querySelector(".cnt");
+    var d = e.target.closest("[data-d]");
+    if (d && state.members[m]) {
+      e.stopPropagation();
+      var n = Math.max(1, Math.min(4, state.members[m] + +d.getAttribute("data-d")));
+      state.members[m] = n; cnt.querySelector("b").textContent = n; return;
+    }
+    if (state.members[m]) { delete state.members[m]; b.classList.remove("on"); if (cnt) cnt.hidden = true; }
+    else {
+      if (m === "Spouse" && !state.members.Self) { state.members.Self = 1; document.querySelector('[data-m="Self"]').classList.add("on"); }
+      state.members[m] = 1; b.classList.add("on"); if (cnt) { cnt.hidden = false; cnt.querySelector("b").textContent = 1; }
+    }
+    $("e1").textContent = "";
+  });
+
+  function memberList() {
+    var out = [];
+    ["Self", "Spouse", "Father", "Mother", "Son", "Daughter"].forEach(function (m) {
+      var n = state.members[m] || 0;
+      for (var i = 1; i <= n; i++) out.push({ key: m + (n > 1 ? i : ""), label: LABEL[m] + (n > 1 ? " " + i : ""), kid: m === "Son" || m === "Daughter" });
+    });
+    return out;
+  }
+  function buildAges() {
+    var box = $("ages"); box.innerHTML = "";
+    memberList().forEach(function (p) {
+      var row = document.createElement("div"); row.className = "agerow";
+      var lab = document.createElement("label"); lab.textContent = p.label; lab.htmlFor = "age_" + p.key;
+      var sel = document.createElement("select"); sel.id = "age_" + p.key; sel.setAttribute("data-k", p.key);
+      var o = document.createElement("option"); o.value = ""; o.textContent = "वय"; sel.appendChild(o);
+      var lo = p.kid ? 0 : 18, hi = p.kid ? 25 : 90;
+      for (var a = lo; a <= hi; a++) { var op = document.createElement("option"); op.value = a; op.textContent = a === 0 ? "1 वर्षापेक्षा कमी" : a + " वर्षं"; sel.appendChild(op); }
+      if (state.ages[p.key] !== undefined) sel.value = state.ages[p.key];
+      sel.addEventListener("change", function () { state.ages[p.key] = sel.value; $("e2").textContent = ""; });
+      row.appendChild(lab); row.appendChild(sel); box.appendChild(row);
+    });
+  }
+
+  /* Step 3: city */
+  $("cities").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    document.querySelectorAll("#cities .opt").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    var c = b.getAttribute("data-c");
+    $("cityOther").hidden = c !== "other";
+    state.city = c === "other" ? "" : c;
+    if (c === "other") $("cityOther").focus(); else { $("e3").textContent = ""; setTimeout(function () { next(); }, 180); }
+  });
+  $("members").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches("div.opt")) { e.preventDefault(); e.target.click(); } });
+  $("cityOther").addEventListener("input", function () { state.city = this.value.trim(); });
+
+  /* Step 4: illness (multi, "None" exclusive) */
+  $("ill").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    var v = b.getAttribute("data-i");
+    if (v === "None") { state.ill = ["None"]; document.querySelectorAll("#ill .opt").forEach(function (x) { x.classList.toggle("on", x === b); }); }
+    else {
+      state.ill = state.ill.filter(function (x) { return x !== "None"; });
+      document.querySelector('#ill [data-i="None"]').classList.remove("on");
+      var i = state.ill.indexOf(v);
+      if (i > -1) { state.ill.splice(i, 1); b.classList.remove("on"); } else { state.ill.push(v); b.classList.add("on"); }
+    }
+    $("e4").textContent = "";
+  });
+
+  /* Step 5: current cover (single, auto-advance) */
+  $("cur").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    document.querySelectorAll("#cur .opt").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on"); state.cur = b.getAttribute("data-cv"); $("e5").textContent = "";
+    setTimeout(function () { next(); }, 180);
+  });
+
+  function valid(n) {
+    if (n === 1 && !Object.keys(state.members).length) { $("e1").textContent = "कमीत कमी एक जण निवडा."; return false; }
+    if (n === 2) { var miss = memberList().some(function (p) { return state.ages[p.key] === undefined || state.ages[p.key] === ""; }); if (miss) { $("e2").textContent = "सगळ्यांचं वय निवडा."; return false; } }
+    if (n === 3 && state.city.length < 2) { $("e3").textContent = "शहर निवडा किंवा लिहा."; return false; }
+    if (n === 4 && !state.ill.length) { $("e4").textContent = "एक पर्याय निवडा (कोणालाच नसेल तर 'कोणालाच नाही')."; return false; }
+    if (n === 5 && !state.cur) { $("e5").textContent = "एक पर्याय निवडा."; return false; }
+    return true;
+  }
+  function next() { if (!valid(step)) return; if (step === 1) buildAges(); show(step + 1); if (step === 6) setTimeout(function () { try { $("name").focus({ preventScroll: true }); } catch (e) {} }, 300); }
+  document.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", next); });
+  document.querySelectorAll("[data-back]").forEach(function (b) { b.addEventListener("click", function () { show(Math.max(1, step - 1)); }); });
+
+  $("mobile").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
+
+  function summary() {
+    var mem = memberList().map(function (p) { return p.key + " " + (state.ages[p.key] === "0" ? "<1" : state.ages[p.key]); }).join(", ");
+    return "Health Policy Check funnel | Members: " + mem + " | City: " + state.city + " | Pre-existing: " + state.ill.join(", ") + " | Current cover: " + state.cur;
+  }
+  function familyBucket() {
+    var n = memberList().length;
+    return n <= 1 ? "फक्त मी (Individual)" : n === 2 ? "2 members (Couple)" : n <= 4 ? "3-4 members (Family)" : "5+ members";
+  }
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("name").value.trim(), mob = $("mobile").value;
+    if (name.length < 2) { $("e6").textContent = "कृपया तुमचं नाव लिहा."; return; }
+    if (!/^[6-9]\d{9}$/.test(mob)) { $("e6").textContent = "10 अंकी WhatsApp नंबर लिहा (6, 7, 8 किंवा 9 ने सुरू होणारा)."; return; }
+    if (!$("consent").checked) { $("e6").textContent = "संपर्कासाठी परवानगी द्या, नाहीतर आम्ही call करू शकणार नाही."; return; }
+    $("e6").textContent = "";
+    var btn = $("sub"); btn.disabled = true; btn.textContent = "पाठवत आहोत…";
+    var sum = summary();
+    var body = new URLSearchParams({
+      category: "Health Insurance", coverage_type: "Health", name: name, mobile: mob, email: "",
+      city: state.city, members: familyBucket(), existing_cover: state.cur,
+      intake_summary: sum, consent: "yes", website: "",
+      utm_source: utm("utm_source") || (params.get("fbclid") ? "facebook" : "website"), utm_medium: utm("utm_medium"),
+      utm_campaign: utm("utm_campaign") || "health_policy_check", utm_content: utm("utm_content"), utm_term: utm("utm_term"),
+      fbclid: params.get("fbclid") || "", gclid: params.get("gclid") || "",
+      page: "check", page_title: "Health Policy Check", site: location.hostname, ref: "health_check", referrer: document.referrer,
+      submitted_at: new Date().toISOString(), event_id: EVENT_ID, fbp: cookie("_fbp"), fbc: cookie("_fbc"), page_url: location.href.split("#")[0]
+    });
+    var finish = function () {
+      try {
+        var am = { ph: "91" + mob, fn: name.split(" ")[0].toLowerCase(), country: "in" };
+        PIXELS.forEach(function (p) { fbq('init', p, am); });
+        fbq('track', 'Lead', { content_name: 'Health Policy Check', content_category: state.cur }, { eventID: EVENT_ID });
+      } catch (err) {}
+      var first = name.split(" ")[0];
+      $("dn").textContent = first;
+      $("bookLink").href = BOOK_URL;
+      $("bookLink").addEventListener("click", function () { try { fbq('track', 'Schedule', { content_name: 'Policy check call' }); } catch (e) {} });
+      $("waLink").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("नमस्कार, मी " + name + ". Health Policy Check form भरला आहे. मला policy बद्दल बोलायचं आहे.");
+      $("sum").textContent = "तुमची माहिती: " + memberList().map(function (p) { return p.label + " (" + (state.ages[p.key] === "0" ? "<1" : state.ages[p.key]) + ")"; }).join(", ") + " · " + state.city;
+      document.querySelectorAll(".step").forEach(function (s) { s.hidden = true; });
+      $("prog").hidden = true; $("done").hidden = false;
+      try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    };
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch(ZOHO_ENDPOINT, { method: "POST", mode: "no-cors", body: body, signal: ctrl ? ctrl.signal : undefined })
+      .catch(function () {}).then(function () { clearTimeout(t); finish(); });
+  });
+
+  show(1);
+})();
+</script>
+</body>
+</html>

@@ -142,6 +142,7 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(120px) rotate(320deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .checklist li, .reveal { opacity: 1; transform: none; } }
+@media (max-width: 619px) { .hero .checklist, .hero .startbtn { display: none; } }
 @media (max-width: 420px) { .how { grid-template-columns: minmax(0,1fr); } .how > div { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; text-align: left; align-items: center; } .how .n { margin: 0; } }
 @media (max-width: 360px) { .grid { grid-template-columns: minmax(0,1fr); } .agerow { grid-template-columns: minmax(0,1fr) 120px; } }
 </style>
@@ -373,6 +374,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
     var CHEER = ["", "", "छान! अजून 4 प्रश्न 👍", "सोपं आहे ना? अजून 3", "अर्धं झालं, मस्त!", "जवळजवळ झालं, शेवटचा प्रश्न", "शेवटचं पाऊल 🎯"];
     $("cheer").textContent = CHEER[n] || "";
     try { fbq('trackCustom', 'HPC_Step', { step: n }); } catch (e) {}
+    if (n === 2 && !window.__hpcStarted) { window.__hpcStarted = 1; try { fbq('track', 'ViewContent', { content_name: 'HPC form started' }); } catch (e) {} }
     var first = document.querySelector('.step[data-step="' + n + '"] .opt, .step[data-step="' + n + '"] select, .step[data-step="' + n + '"] input');
     if (n > 1) { try { $("card").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
   }

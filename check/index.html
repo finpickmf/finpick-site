@@ -276,8 +276,8 @@ footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; font-size: 12
         <input type="text" id="name" autocomplete="name" maxlength="60" required>
         <label class="lb" for="mobile">WhatsApp नंबर</label>
         <input type="tel" id="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंकी नंबर" required>
-        <label class="lb" for="email">Email</label>
-        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="तुमचा policy check summary इथे पाठवू" required>
+        <label class="lb" for="email">Email <span style="font-weight:400;color:var(--muted,#6b7280)">(optional)</span></label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="हवं असल्यास, summary email वर पाठवू">
         <label class="consent"><input type="checkbox" id="consent" checked><span>FinPick ला मला WhatsApp, call, SMS आणि email वर संपर्क करायला परवानगी आहे.</span></label>
         <p class="err" id="e6" role="alert"></p>
         <div class="nav"><button type="button" class="back" data-back>←</button><button type="submit" class="btn" id="sub">माझा policy check मिळवा</button></div>
@@ -487,7 +487,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
     if (state.city.length < 2) { $("e6").textContent = "शहर निवडा किंवा लिहा."; return; }
     if (name.length < 2) { $("e6").textContent = "कृपया तुमचं नाव लिहा."; return; }
     if (!/^[6-9]\d{9}$/.test(mob)) { $("e6").textContent = "10 अंकी WhatsApp नंबर लिहा (6, 7, 8 किंवा 9 ने सुरू होणारा)."; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("e6").textContent = "बरोबर email लिहा (उदा. name@gmail.com)."; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("e6").textContent = "बरोबर email लिहा (उदा. name@gmail.com)."; return; }
     if (!$("consent").checked) { $("e6").textContent = "संपर्कासाठी परवानगी द्या, नाहीतर आम्ही call करू शकणार नाही."; return; }
     $("e6").textContent = "";
     var btn = $("sub"); btn.disabled = true; btn.textContent = "पाठवत आहोत…";
@@ -504,7 +504,7 @@ var PIXELS = ["1565562343935028", "1563224404938518"];
     });
     var finish = function () {
       try {
-        var am = { ph: "91" + mob, em: email.toLowerCase(), fn: name.split(" ")[0].toLowerCase(), country: "in" };
+        var am = { ph: "91" + mob, fn: name.split(" ")[0].toLowerCase(), country: "in" }; if (email) am.em = email.toLowerCase();
         PIXELS.forEach(function (p) { fbq('init', p, am); });
         fbq('track', 'Lead', { content_name: 'Health Policy Check', content_category: state.cur }, { eventID: EVENT_ID });
       } catch (err) {}
